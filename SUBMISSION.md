@@ -53,7 +53,7 @@ Startup website: https://opzsi.com.
 
 - Repo: https://github.com/opzsi/bootique
 - Live app: (Firebase Hosting URL, pending deploy)
-- Demo video: (under 3 minutes, pending)
+- Demo video: (under 3 minutes, pending; uses a clearly labelled AI-generated sample portrait as the try-on input, owner-approved demo-only exception; the app itself uses the user's own photo)
 
 ## Judging notes
 
