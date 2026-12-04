@@ -1,47 +1,48 @@
-# Boo-tique: Devpost submission draft (NOT submitted)
+# Costume Closet: Devpost submission draft (NOT submitted)
 
 Kiroween 2026, Costume Contest category. Draft only. Do not submit without
 the owner's exact approval of this exact draft.
 
 ## One line
 
-Upload your photo, pick a costume, and see yourself dressed for Halloween.
+Find your Halloween costume from stuff you already have at home, then get a
+step-by-step DIY plan and a printable checklist.
 
 ## What it is
 
-Boo-tique is an AI Halloween costume try-on web app. You upload your own
-photo, choose from eight costumes (vampire, witch, zombie, ghost, pirate,
-superhero, clown, skeleton), and the Gemini image model dresses you in it.
-A before/after slider shows the change, and you can download the look, share
-it, or save it to a gallery that fills only from your own generated looks.
+Costume Closet is a fully client-side Halloween costume idea generator and
+DIY planner. You pick a vibe (spooky, funny, classic, cute, scary), a budget
+(free, under $10, under $25, splurge), a difficulty (easy, medium, hard), and
+tick the items you already have at home (black clothes, white sheet,
+cardboard, face paint, and more). It returns matching costume ideas from a
+client-side set of 28, ranked with a reason for each match. Ten costumes cost
+$0 and need only things at home. Pick one and the DIY planner shows the
+materials with have/need checkboxes, ordered build steps, estimated time and
+cost, saved in localStorage, plus a printable checklist.
 
 ## How it works
 
-- Static front end (plain HTML, CSS, JavaScript) on Firebase Hosting.
-- One Firebase Function proxies requests to the Gemini image model
-  (gemini-2.5-flash-image). The API key lives only in the Functions secret
-  GEMINI_API_KEY and never touches the repo or the browser.
-- Free tier only for the API call itself (Gemini API free tier). Blaze plan:
-  the Firebase Function needs the Blaze plan to deploy. The upgrade is a
-  billing change and needs the owner's explicit approval. Until it is
-  approved, the app runs in the clearly labelled demo mode.
-- Without the key, the app runs in a clearly labelled demo mode so the whole
-  flow still works end to end.
+- Static front end (plain HTML, CSS, JavaScript) on Firebase Hosting, Spark
+  free plan. No Functions, no backend, no API key, no sign-up, no cost.
+- No network calls for the core features. Everything runs in the browser.
+- Live app: https://costume-closet-kiroween.web.app
+- Repo: https://github.com/opzsi/bootique
 
 ## Kiro usage (honest)
 
-The spec in `.kiro/specs/bootique` (requirements, design, tasks) plus steering
-files was written first, and the code was built by hand to match it
-(spec-driven development). Kiro CLI 3.2.1 was installed on the build machine
-but was not logged in, and Kiro CLI is blocked server-side, so no Kiro CLI
-session and no Kiro Web session was used to write this code. Nothing in this
-entry claims Kiro usage that did not happen.
+The spec in `.kiro/specs/costume-closet` (requirements, design, tasks) was
+written first, and the code was built by hand to match it (spec-driven
+development). No Kiro session was used to write this code. Two Kiro device
+codes were issued and expired unconfirmed (SNBW-KBCC and GCCF-QTXL) because
+the owner did not approve them in time, so no Kiro CLI session and no Kiro
+Web session exists. Nothing in this entry claims Kiro usage that did not
+happen.
 
-Kiro follow-up session: pending owner login (device code issued by the
-coordinator, see the coordinator report). The session will own the work in
-`.kiro/specs/kiro-followup` (proxy review and test, client live-mode polish
-and test, UI polish). This section will be updated with exactly what that
-session did, file by file.
+The sibling Boo-tique try-on app in the same repo was also built by hand,
+spec-driven, with no Kiro session used. The pivot to Costume Closet happened
+because the Boo-tique Firebase Function proxy could not deploy (no Blaze
+plan, no fahrukalem login), so live AI mode was impossible by the pivot
+clock.
 
 ## Best Startup Project (founder confirmation)
 
@@ -52,12 +53,13 @@ Startup website: https://opzsi.com.
 ## Links
 
 - Repo: https://github.com/opzsi/bootique
-- Live app: (Firebase Hosting URL, pending deploy)
-- Demo video: (under 3 minutes, pending; uses a clearly labelled AI-generated sample portrait as the try-on input, owner-approved demo-only exception; the app itself uses the user's own photo)
+- Live app: https://costume-closet-kiroween.web.app
+- Demo video: (under 3 minutes, pending; shows the generator, the planner,
+  and the printable checklist end to end)
 
 ## Judging notes
 
 - Costume Contest is judged on a haunting UI: dark theme, amber and purple,
   fog, pumpkins, smooth animations.
-- Original art only: every costume card is an original SVG illustration.
-  The gallery starts empty and fills only from the user's own looks.
+- Original art only: every costume illustration is an original inline SVG.
+  No stock photos, no borrowed images, no person's photo in the app.
