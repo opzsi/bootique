@@ -4,7 +4,7 @@ Halloween costume ideas from stuff you already have at home, with a
 step-by-step DIY plan and a printable checklist. Built for Kiroween 2026,
 Costume Contest.
 
-Live demo: (deploy pending, see Deploy below)
+Live demo: https://costume-closet-kiroween.web.app
 
 ## What it does
 
@@ -40,18 +40,15 @@ press Find my costume, then open a DIY plan.
 
 ## Deploy (Firebase Hosting, static only)
 
-Needs the Firebase CLI logged in as the project owner account (fahrukalem).
-The CLI on the build machine is currently logged in as sholdest, so switch
-login first. Do not deploy to the sholdest projects.
+Deployed to Firebase Hosting, project `costume-closet-kiroween`
+(sholdest account), Spark free plan. Static only, no Function, no Blaze
+upgrade, no key. To redeploy:
 
 ```bash
 cd bootique
-firebase login
-firebase use --add        # pick or create the fahrukalem project "bootique"
+firebase use costume-closet-kiroween
 firebase deploy --only hosting
 ```
-
-Spark free plan. No Function in this entry, no Blaze upgrade, no key.
 
 ## Project layout
 
@@ -69,8 +66,15 @@ bootique/
 ## How it was built
 
 Spec-driven development by hand, following the spec in
-`.kiro/specs/costume-closet`. No Kiro session was used: no Kiro session
-exists. The spec was written first, then the code was written to match it.
+`.kiro/specs/costume-closet`. The spec was written first, then the code was
+written to match it. A real Kiro CLI session then reviewed, hardened,
+tested, and polished it (2026-12-04, `kiro-cli chat`, Builder ID,
+sholdest@gmail.com, session sess_ca2235d9-a9d8-430d-a0f8-8e9174ad4ce1):
+fixed the materials checklist markup and hardened `loadPlanner()` in
+`public/app.js`, added visible keyboard focus styles in
+`public/styles.css`, and added `test-closet-full.py` (7 Playwright tests,
+all passing). See `.kiro/specs/kiro-followup/session-2026-12-04.md` for
+the session log.
 Costume Closet replaces Boo-tique in this repo because the Boo-tique
 Functions proxy cannot deploy (no Blaze plan, no fahrukalem login), so live
 AI mode was impossible. The old Boo-tique code stays in git history and in
