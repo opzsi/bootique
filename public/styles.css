@@ -167,6 +167,7 @@ main { max-width: 960px; margin: 0 auto; padding: 0 1.25rem 2rem; }
   transition: transform 0.15s, background 0.15s, border-color 0.15s;
 }
 .btn:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--amber); }
+.btn:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
 .btn:disabled { opacity: 0.45; cursor: not-allowed; }
 .btn-primary { background: var(--amber); border-color: var(--amber); color: #1d1030; }
 .btn-primary:hover:not(:disabled) { background: var(--amber-deep); border-color: var(--amber-deep); }
@@ -193,6 +194,7 @@ main { max-width: 960px; margin: 0 auto; padding: 0 1.25rem 2rem; }
   transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
 }
 .result-card:hover { transform: translateY(-4px); border-color: var(--purple); }
+.result-card:focus-within { border-color: var(--purple); box-shadow: 0 0 0 2px var(--purple); }
 .result-art { text-align: center; }
 .result-art svg { width: 96px; height: 96px; }
 .result-card h3 { margin: 0.3rem 0 0; font-size: 1.15rem; }
