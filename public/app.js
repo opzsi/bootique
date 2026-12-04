@@ -304,7 +304,12 @@ function renderResults(scored) {
 function loadPlanner() {
   try {
     var raw = localStorage.getItem(STORE_KEY);
-    return raw ? JSON.parse(raw) : null;
+    if (!raw) return null;
+    var parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object" || !parsed.costumeId || !Array.isArray(parsed.checked)) {
+      return null;
+    }
+    return parsed;
   } catch (e) {
     return null;
   }
@@ -341,7 +346,7 @@ function openPlanner(costumeId) {
   var materialsHtml = costume.materials.map(function (m) {
     var isChecked = checked.indexOf(m.id) !== -1;
     return '<li><label><input type="checkbox" class="material-check" data-material-id="' + m.id +
-      '"' + (isChecked ? " checked" : "") + "> " + escapeHtml(m.label) + "</label></li>";
+      '"' + (isChecked ? " checked" : "") + "> <span>" + escapeHtml(m.label) + "</span></label></li>";
   }).join("");
   document.getElementById("planner-sub").textContent = costume.description;
   document.getElementById("planner-head").innerHTML =
