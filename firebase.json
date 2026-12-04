@@ -1,0 +1,1 @@
+{"functions":[{"codebase":"default","runtime":"nodejs20","source":"functions"}],"hosting":{"ignore":["firebase.json","**/.*","**/node_modules/**"],"public":"public","rewrites":[{"function":{"functionId":"tryon","region":"us-central1"},"source":"/api/tryon"}]}}
