@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Boo-tique | AI Halloween Costume Try-On</title>
-<meta name="description" content="Boo-tique dresses you up for Halloween. Upload your photo, pick a costume, and see your spooky new look in seconds.">
+<title>Costume Closet | Halloween Costume Ideas and DIY Plans</title>
+<meta name="description" content="Costume Closet finds your Halloween costume from stuff you already have at home, then hands you a step-by-step DIY plan and a printable checklist. No sign up, no cost, no AI needed.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 80'%3E%3Cpath d='M50 12 C58 2 66 8 64 16 C76 10 88 20 86 34 C96 36 98 52 88 60 C90 72 74 78 64 72 C60 78 54 78 50 74 C46 78 40 78 36 72 C26 78 10 72 12 60 C2 52 4 36 14 34 C12 20 24 10 36 16 C34 8 42 2 50 12 Z' fill='%23f5a623'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -21,101 +21,105 @@
       <path d="M34 52 Q50 62 66 52 Q58 58 50 58 Q42 58 34 52 Z" fill="#1d1030"/>
     </svg>
     <div>
-      <h1>Boo-tique</h1>
-      <p class="tagline">Try on Halloween. No mirror needed.</p>
+      <h1>Costume Closet</h1>
+      <p class="tagline">Raid your closet. Become the legend.</p>
     </div>
   </div>
-  <p class="header-note">Your photo stays yours. It is only sent to our server for one try-on, and never stored.</p>
+  <p class="header-note">No sign up, no cost, no AI. Your picks stay in your browser.</p>
 </header>
 
 <main>
   <section class="hero" aria-labelledby="hero-title">
-    <h2 id="hero-title">Pick a costume. Become the legend.</h2>
-    <p>Upload your photo, choose a look, and watch the magic happen. Eight costumes, one you, endless spooky fun.</p>
+    <h2 id="hero-title">Your best costume is already at home.</h2>
+    <p>Tell us your vibe, your budget, and what you already own. We match you with a costume you can build tonight, with a plan and a checklist to match.</p>
     <div class="hero-bats" aria-hidden="true">
       <svg viewBox="0 0 120 40"><path d="M5 20 Q20 2 35 18 Q45 8 60 18 Q75 8 85 18 Q100 2 115 20 Q100 14 90 26 Q75 16 60 28 Q45 16 30 26 Q20 14 5 20 Z" fill="#8b5cf6"/></svg>
     </div>
     <ol class="steps">
-      <li><strong>1.</strong> Upload your photo</li>
-      <li><strong>2.</strong> Pick a costume</li>
-      <li><strong>3.</strong> Generate your look</li>
+      <li><strong>1.</strong> Pick your vibe and budget</li>
+      <li><strong>2.</strong> Tick what you have at home</li>
+      <li><strong>3.</strong> Get your DIY plan</li>
     </ol>
   </section>
 
-  <section class="panel" id="upload-panel" aria-labelledby="upload-title">
-    <h2 id="upload-title">Your photo</h2>
-    <p class="panel-sub">A clear front facing photo works best. Good light, plain background, one face.</p>
-    <div class="upload-row">
-      <label class="upload-drop" for="photo-input" id="upload-drop">
-        <svg class="upload-pumpkin" viewBox="0 0 100 80" aria-hidden="true"><path d="M50 12 C58 2 66 8 64 16 C76 10 88 20 86 34 C96 36 98 52 88 60 C90 72 74 78 64 72 C60 78 54 78 50 74 C46 78 40 78 36 72 C26 78 10 72 12 60 C2 52 4 36 14 34 C12 20 24 10 36 16 C34 8 42 2 50 12 Z" fill="#f5a623"/><path d="M32 34 L38 30 L40 38 Z M62 30 L68 34 L60 38 Z" fill="#1d1030"/><path d="M34 52 Q50 62 66 52 Q58 58 50 58 Q42 58 34 52 Z" fill="#1d1030"/></svg>
-        <span id="upload-label">Choose a photo to upload</span>
-        <span class="upload-hint">JPG, PNG, or WebP</span>
-      </label>
-      <input type="file" id="photo-input" accept="image/jpeg,image/png,image/webp" hidden>
-      <div class="preview" id="preview-box" hidden>
-        <img id="preview-img" alt="Your uploaded photo">
-        <button type="button" class="btn btn-ghost" id="change-photo">Change photo</button>
+  <section class="panel" aria-labelledby="generator-title">
+    <h2 id="generator-title">Find your costume</h2>
+    <p class="panel-sub">Pick what fits you, then press the button. We rank the best matches first.</p>
+    <form id="generator-form">
+      <div class="filter-row">
+        <label class="filter-field">Vibe
+          <select id="vibe-select" name="vibe">
+            <option value="any">Any vibe</option>
+            <option value="spooky">Spooky</option>
+            <option value="funny">Funny</option>
+            <option value="classic">Classic</option>
+            <option value="cute">Cute</option>
+            <option value="scary">Scary</option>
+          </select>
+        </label>
+        <label class="filter-field">Budget
+          <select id="budget-select" name="budget">
+            <option value="any">Any budget</option>
+            <option value="free">Free ($0)</option>
+            <option value="under10">Under $10</option>
+            <option value="under25">Under $25</option>
+            <option value="splurge">Splurge</option>
+          </select>
+        </label>
+        <label class="filter-field">Difficulty
+          <select id="difficulty-select" name="difficulty">
+            <option value="any">Any difficulty</option>
+            <option value="easy">Easy</option>
+            <option value="medium">Medium</option>
+            <option value="hard">Hard</option>
+          </select>
+        </label>
       </div>
-    </div>
-    <p class="status" id="upload-status" role="status"></p>
+      <fieldset class="have-fieldset">
+        <legend>What do you already have at home?</legend>
+        <div class="have-grid" id="have-grid"></div>
+      </fieldset>
+      <div class="generate-row">
+        <button type="submit" class="btn btn-primary" id="generate-btn">Find my costume</button>
+        <button type="button" class="btn btn-ghost" id="clear-filters">Clear all</button>
+      </div>
+    </form>
+    <p class="status" id="generator-status" role="status"></p>
+    <div class="results-grid" id="results-grid" aria-live="polite"></div>
+    <p class="results-note" id="results-note" hidden></p>
   </section>
 
-  <section class="panel" aria-labelledby="costumes-title">
-    <h2 id="costumes-title">Pick your costume</h2>
-    <p class="panel-sub">Eight original looks. Tap one to choose it.</p>
-    <div class="costume-grid" id="costume-grid" role="radiogroup" aria-label="Costumes"></div>
-  </section>
-
-  <section class="panel studio" id="studio" aria-labelledby="studio-title">
-    <h2 id="studio-title">Your look</h2>
-    <p class="panel-sub" id="studio-sub">Upload a photo and pick a costume, then press Generate.</p>
-    <div class="generate-row">
-      <button type="button" class="btn btn-primary" id="generate-btn" disabled>Generate my look</button>
-      <span class="mode-badge" id="mode-badge">Demo mode: no AI key yet</span>
+  <section class="panel planner" id="planner" aria-labelledby="planner-title" hidden>
+    <h2 id="planner-title">Your DIY plan</h2>
+    <p class="panel-sub" id="planner-sub"></p>
+    <div class="planner-head" id="planner-head"></div>
+    <div class="planner-meta" id="planner-meta"></div>
+    <h3>Materials</h3>
+    <p class="panel-sub">Tick off what you have. Your ticks are saved in this browser.</p>
+    <ul class="materials-list" id="materials-list"></ul>
+    <h3>Build steps</h3>
+    <ol class="steps-list" id="steps-list"></ol>
+    <div class="action-row">
+      <button type="button" class="btn btn-primary" id="print-btn">Print checklist</button>
+      <button type="button" class="btn btn-ghost" id="planner-clear">Start over</button>
     </div>
-    <p class="status" id="generate-status" role="status"></p>
-    <div class="compare" id="compare" hidden>
-      <div class="compare-stage" id="compare-stage">
-        <img id="before-img" alt="Your original photo">
-        <div class="after-layer" id="after-layer">
-          <img id="after-img" alt="Your photo in costume">
-        </div>
-        <span class="compare-tag tag-before">Before</span>
-        <span class="compare-tag tag-after">After</span>
-        <div class="compare-handle" id="compare-handle" aria-hidden="true"></div>
-      </div>
-      <label class="slider-label" for="compare-slider">Drag to compare before and after
-        <input type="range" id="compare-slider" min="0" max="100" value="50" step="1">
-      </label>
-      <p class="demo-note" id="demo-note" hidden>This is a <strong>Demo look</strong>. It shows a preview transform made in your browser, not an AI result. Add the Gemini key to unlock the real AI try-on.</p>
-      <div class="action-row">
-        <button type="button" class="btn btn-primary" id="download-btn">Download PNG</button>
-        <button type="button" class="btn" id="share-btn">Share</button>
-        <button type="button" class="btn btn-ghost" id="save-btn">Save to gallery</button>
-      </div>
-      <p class="status" id="action-status" role="status"></p>
-    </div>
-  </section>
-
-  <section class="panel" aria-labelledby="gallery-title">
-    <h2 id="gallery-title">Your costume gallery</h2>
-    <p class="panel-sub">Every look you generate can live here. Your gallery starts empty, waiting for your first transformation.</p>
-    <div class="gallery-empty" id="gallery-empty">
-      <svg viewBox="0 0 100 80" aria-hidden="true">
-        <path d="M50 12 C58 2 66 8 64 16 C76 10 88 20 86 34 C96 36 98 52 88 60 C90 72 74 78 64 72 C60 78 54 78 50 74 C46 78 40 78 36 72 C26 78 10 72 12 60 C2 52 4 36 14 34 C12 20 24 10 36 16 C34 8 42 2 50 12 Z" fill="#3a2358"/>
-        <path d="M32 34 L38 30 L40 38 Z M62 30 L68 34 L60 38 Z" fill="#f5a623"/>
-        <path d="M34 52 Q50 62 66 52 Q58 58 50 58 Q42 58 34 52 Z" fill="#f5a623"/>
-      </svg>
-      <p><strong>No looks yet.</strong></p>
-      <p>Generate your first costume above and it will appear here, ready to revisit and share.</p>
-    </div>
-    <div class="gallery-grid" id="gallery-grid"></div>
+    <p class="status" id="planner-status" role="status"></p>
   </section>
 </main>
 
+<section class="print-sheet" id="print-sheet" aria-hidden="true">
+  <h2 id="print-title"></h2>
+  <p id="print-meta"></p>
+  <h3>Materials checklist</h3>
+  <ul id="print-materials"></ul>
+  <h3>Build steps</h3>
+  <ol id="print-steps"></ol>
+  <p class="print-foot">Made with Costume Closet. Happy Halloween.</p>
+</section>
+
 <footer class="site-footer">
-  <p>Boo-tique. Built for Kiroween 2026, Costume Contest. Open source under the MIT License.</p>
-  <p>Only your own photo ever appears here. No stock photos, no borrowed faces.</p>
+  <p>Costume Closet. Built for Kiroween 2026, Costume Contest. Open source under the MIT License.</p>
+  <p>All art is original inline SVG. No stock photos, no borrowed images, no photos of people.</p>
 </footer>
 
 <script src="app.js"></script>
