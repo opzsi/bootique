@@ -14,9 +14,15 @@
   the root is committed, LICENSE exists, and no key is in the repo.
 - [x] 7. Create the public GitHub repo opzsi/bootique and push with
   github-push-api.py. Confirm the repo page shows the MIT license.
+  DONE 2026-12-04 ~08:00 WIB: https://github.com/opzsi/bootique, 18 files,
+  verified matching HEAD, MIT License detected on the repo page.
 - [ ] 8. Deploy to Firebase Hosting under a fahrukalem project. BLOCKED until
   the Firebase CLI login is switched to fahrukalem by the owner. Deploy
-  command and login need are reported to the coordinator.
+  command and login need are reported to the coordinator. Deploy-ready:
+  firebase.json, functions deps install clean, functions module loads.
+  Exact command once logged in as fahrukalem:
+  cd ~/workspace/bootique && firebase use --add (pick or create project
+  "bootique") && firebase deploy
 - [ ] 9. When the Gemini key arrives, set it with
   firebase functions:secrets:set GEMINI_API_KEY, redeploy functions, and
   verify one live generation. Until then the app runs in mock mode.
