@@ -1,25 +1,30 @@
-# Boo-tique
+# Costume Closet
 
-AI Halloween costume try-on. Upload your photo, pick a costume, and see
-yourself dressed for Halloween. Built for Kiroween 2026, Costume Contest.
+Halloween costume ideas from stuff you already have at home, with a
+step-by-step DIY plan and a printable checklist. Built for Kiroween 2026,
+Costume Contest.
 
 Live demo: (deploy pending, see Deploy below)
 
 ## What it does
 
-- Upload your own photo (JPG, PNG, WebP).
-- Pick one of eight costumes: Vampire, Witch, Zombie, Ghost, Pirate,
-  Superhero, Clown, Skeleton.
-- Generate a costumed look with the Gemini image model
-  (gemini-2.5-flash-image) through a Firebase Functions proxy.
-- Compare before and after with a drag slider.
-- Download your look as a PNG, share it, and save it to your gallery.
-- The gallery fills only from looks you generate. It starts empty.
-- No API key yet? The app runs in demo mode: a clearly labelled browser
-  preview transform, so the whole flow still works end to end.
+- Pick a vibe (spooky, funny, classic, cute, scary), a budget (free, under
+  $10, under $25, splurge), and a difficulty (easy, medium, hard).
+- Tick items you already have at home: black clothes, white sheet,
+  cardboard, face paint, old clothes, kitchen items, and more.
+- Get matching costume ideas from a set of 28, each with a reason for the
+  match. 10 costumes cost $0 and are doable with items at home.
+- Pick a costume to open its DIY planner: materials with have/need
+  checkboxes, build steps in order, estimated time and cost.
+- Print a clean checklist to take to the shops or the craft table.
+- Planner state saves in your browser (localStorage), so you can come
+  back later and keep working.
 
-All costume art is original inline SVG. No stock photos, no borrowed images.
-Only your own photo ever appears as a person.
+Fully client-side. Zero API calls, no API key, no Function, no network
+calls for the core features. It runs from a plain static file server.
+
+All costume art is original inline SVG. No stock photos, no borrowed
+images, no photos of people.
 
 ## Run locally
 
@@ -30,10 +35,10 @@ cd public
 python3 -m http.server 8000
 ```
 
-Open http://localhost:8000. Upload a photo, pick a costume, press Generate.
-Without the Functions back end, the app runs in demo mode.
+Open http://localhost:8000. Pick a vibe and budget, tick what you own,
+press Find my costume, then open a DIY plan.
 
-## Deploy (Firebase Hosting + Functions)
+## Deploy (Firebase Hosting, static only)
 
 Needs the Firebase CLI logged in as the project owner account (fahrukalem).
 The CLI on the build machine is currently logged in as sholdest, so switch
@@ -43,46 +48,33 @@ login first. Do not deploy to the sholdest projects.
 cd bootique
 firebase login
 firebase use --add        # pick or create the fahrukalem project "bootique"
-cd functions && npm install && cd ..
-firebase deploy
+firebase deploy --only hosting
 ```
 
-The Functions proxy works on the Firebase Spark free tier: outbound calls to
-Google APIs are allowed on Spark. Verify this at deploy time.
-
-## Gemini API key
-
-The key is never in the repo and never in the front end. It lives only as a
-Functions secret named `GEMINI_API_KEY`:
-
-```bash
-firebase functions:secrets:set GEMINI_API_KEY
-firebase deploy --only functions
-```
-
-Without the secret, POST /api/tryon answers HTTP 503 and the app falls back
-to demo mode. With the secret set, the same endpoint returns the real AI look.
+Spark free plan. No Function in this entry, no Blaze upgrade, no key.
 
 ## Project layout
 
 ```
 bootique/
   .kiro/                  specs and steering files (always committed)
-    specs/bootique/       requirements.md, design.md, tasks.md
-    steering/             product.md, tech.md, structure.md
+    specs/bootique/       requirements.md, design.md, tasks.md (Boo-tique history)
+    specs/costume-closet/ requirements.md, design.md, tasks.md
   public/                 static site: index.html, styles.css, app.js
-  functions/              Firebase Functions proxy (Node 20)
-  firebase.json           hosting + rewrite /api/tryon to the function
+  functions/              Boo-tique Firebase Functions proxy (unused, kept as history)
+  firebase.json           static hosting only, no rewrites
   LICENSE                 MIT
 ```
 
 ## How it was built
 
-Spec-driven development by hand, following the spec in `.kiro/specs/bootique`.
-Kiro CLI 3.2.1 was present on the build machine but not logged in, and Kiro
-CLI is blocked server-side, so no Kiro CLI or Kiro Web session was used to
-write this code. The spec was written first, then the code was written to
-match it. See SUBMISSION.md for the honest write-up.
+Spec-driven development by hand, following the spec in
+`.kiro/specs/costume-closet`. No Kiro session was used: no Kiro session
+exists. The spec was written first, then the code was written to match it.
+Costume Closet replaces Boo-tique in this repo because the Boo-tique
+Functions proxy cannot deploy (no Blaze plan, no fahrukalem login), so live
+AI mode was impossible. The old Boo-tique code stays in git history and in
+the untouched functions/ directory.
 
 ## License
 
