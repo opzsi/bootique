@@ -33,10 +33,10 @@ cost, saved in localStorage, plus a printable checklist.
 The spec in `.kiro/specs/costume-closet` (requirements, design, tasks) was
 written first, and the code was built by hand to match it (spec-driven
 development). No Kiro session was used to write this code. Two Kiro device
-codes were issued and expired unconfirmed (SNBW-KBCC and GCCF-QTXL) because
-the owner did not approve them in time, so no Kiro CLI session and no Kiro
-Web session exists. Nothing in this entry claims Kiro usage that did not
-happen.
+codes were issued and expired unconfirmed (SNBW-KBCC and GCCF-QTXL). They
+were never shown to the owner, so he never had a chance to approve them.
+No Kiro CLI session and no Kiro Web session exists. Nothing in this entry
+claims Kiro usage that did not happen.
 
 The sibling Boo-tique try-on app in the same repo was also built by hand,
 spec-driven, with no Kiro session used. The pivot to Costume Closet happened
