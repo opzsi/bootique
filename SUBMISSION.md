@@ -21,7 +21,10 @@ it, or save it to a gallery that fills only from your own generated looks.
 - One Firebase Function proxies requests to the Gemini image model
   (gemini-2.5-flash-image). The API key lives only in the Functions secret
   GEMINI_API_KEY and never touches the repo or the browser.
-- Free tier only: Firebase Spark plan, no Blaze upgrade.
+- Free tier only for the API call itself (Gemini API free tier). Blaze plan:
+  the Firebase Function needs the Blaze plan to deploy. The upgrade is a
+  billing change and needs the owner's explicit approval. Until it is
+  approved, the app runs in the clearly labelled demo mode.
 - Without the key, the app runs in a clearly labelled demo mode so the whole
   flow still works end to end.
 
@@ -34,11 +37,23 @@ but was not logged in, and Kiro CLI is blocked server-side, so no Kiro CLI
 session and no Kiro Web session was used to write this code. Nothing in this
 entry claims Kiro usage that did not happen.
 
+Kiro follow-up session: pending owner login (device code issued by the
+coordinator, see the coordinator report). The session will own the work in
+`.kiro/specs/kiro-followup` (proxy review and test, client live-mode polish
+and test, UI polish). This section will be updated with exactly what that
+session did, file by file.
+
+## Best Startup Project (founder confirmation)
+
+The entrant is the founder of PT Optima Zetta Inovasi (sole owner, founded
+August 2026). Founder LinkedIn: https://www.linkedin.com/in/afahru.
+Startup website: https://opzsi.com.
+
 ## Links
 
 - Repo: https://github.com/opzsi/bootique
 - Live app: (Firebase Hosting URL, pending deploy)
-- Demo video: (under 5 minutes, pending)
+- Demo video: (under 3 minutes, pending)
 
 ## Judging notes
 
