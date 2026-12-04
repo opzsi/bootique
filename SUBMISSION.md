@@ -30,13 +30,34 @@ cost, saved in localStorage, plus a printable checklist.
 
 ## Kiro usage (honest)
 
-The spec in `.kiro/specs/costume-closet` (requirements, design, tasks) was
-written first, and the code was built by hand to match it (spec-driven
-development). No Kiro session was used to write this code. Two Kiro device
-codes were issued and expired unconfirmed (SNBW-KBCC and GCCF-QTXL). They
-were never shown to the owner, so he never had a chance to approve them.
-No Kiro CLI session and no Kiro Web session exists. Nothing in this entry
-claims Kiro usage that did not happen.
+The Costume Closet app itself was built by hand, spec-driven from
+`.kiro/specs/costume-closet` (requirements, design, tasks), with no Kiro
+session. A real Kiro CLI session then reviewed, hardened, tested, and
+polished it. The session ran 2026-12-04 via `kiro-cli chat` (Builder ID,
+sholdest@gmail.com, session sess_ca2235d9-a9d8-430d-a0f8-8e9174ad4ce1),
+after the owner approved device code MSHQ-CKPL. Two earlier device codes
+(SNBW-KBCC and GCCF-QTXL) expired unconfirmed because they were never
+shown to the owner, so he never had a chance to approve them. Nothing in
+this entry claims Kiro usage that did not happen.
+
+What the Kiro session did, file by file:
+- `public/app.js`: fixed the materials checklist markup (added the
+  `<span>` wrapper the line-through CSS selector needs, so checked
+  materials now show struck through) and hardened `loadPlanner()` to
+  reject corrupt or partial localStorage data instead of passing it
+  through unchecked.
+- `public/styles.css`: added a visible `:focus-visible` outline for
+  buttons and a `:focus-within` highlight for result cards, so keyboard
+  navigation is visible on the dark theme.
+- `test-closet-full.py` (new, 375 lines, 7 tests): filter combinations,
+  planner materials and steps, localStorage persistence across reload,
+  checklist toggles, print view, 360px viewport with zero horizontal
+  overflow, and prefers-reduced-motion disabling the fog animation.
+  All 7 pass with zero console errors, and the existing
+  `smoke-test-closet.py` still passes. The session also verified the
+  fog animation and the reduced-motion rule already worked and left
+  them unchanged.
+- `.kiro/specs/kiro-followup/session-2026-12-04.md`: the session log.
 
 The sibling Boo-tique try-on app in the same repo was also built by hand,
 spec-driven, with no Kiro session used. The pivot to Costume Closet happened
@@ -54,8 +75,7 @@ Startup website: https://opzsi.com.
 
 - Repo: https://github.com/opzsi/bootique
 - Live app: https://costume-closet-kiroween.web.app
-- Demo video: (under 3 minutes, pending; shows the generator, the planner,
-  and the printable checklist end to end)
+- Demo video: https://www.youtube.com/watch?v=MM8rYNxPoFk (1:51, under 3 minutes; shows the generator, the planner, and the printable checklist end to end)
 
 ## Judging notes
 
