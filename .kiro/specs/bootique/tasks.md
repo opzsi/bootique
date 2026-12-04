@@ -28,3 +28,17 @@
   verify one live generation. Until then the app runs in mock mode.
 - [ ] 10. Record the demo video brief and the submission draft (SUBMISSION.md)
   for the coordinator.
+- [ ] 11. Kiro follow-up session (real): login via device flow, then Kiro
+  owns proxy review and test, client live-mode polish and test, UI polish
+  (see `.kiro/specs/kiro-followup`). Record exactly what Kiro did.
+- [ ] 12. Gemini key: set it with
+  firebase functions:secrets:set GEMINI_API_KEY, redeploy functions, and
+  verify one live generation. Pivot clock 10:40 WIB 4 Dec: if no key, or
+  the free tier cannot call Gemini, pivot to Costume Closet.
+- [ ] 13. Deploy: Firebase login switch to fahrukalem by the owner (CLI is
+  on sholdest; project bootique is not visible under sholdest). Functions
+  need Blaze; the upgrade needs explicit owner approval. If deploy stays
+  blocked, move files to VM5 for Hanif's local record run.
+- [ ] 14. Devpost: register as sholdest (browser), draft ready
+  (SUBMISSION.md), do NOT submit without owner exact approval of the exact
+  draft. Best Startup founder confirmation included. Do not touch ID 1308049.
